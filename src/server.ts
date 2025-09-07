@@ -1,9 +1,14 @@
-import express, {Request, Response} from 'express';
+import express, {Request, Response, json} from 'express';
 
 const app = express();
+const port = process.env.PORT;
+
+app.use(json());
 
 app.get('/', (req: Request, res: Response) => {
-    res.send('Hello, World!');
+    res.status(200).json('Hello, World!');
 });
 
-app.listen(8888);
+app.listen(port, () =>{
+    console.log(`Server is running on port ${port}`);
+});
