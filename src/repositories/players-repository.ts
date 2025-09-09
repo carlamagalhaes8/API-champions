@@ -92,3 +92,7 @@ export const findPlayerById = async (
 ): Promise<playerModel | undefined> => {
     return database.find((player) => player.id === id);
 };
+
+export const insertPlayer = async (player: playerModel) => {
+  database.push(player);
+};

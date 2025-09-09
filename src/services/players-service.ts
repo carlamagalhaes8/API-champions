@@ -1,3 +1,4 @@
+import { playerModel } from "../models/player-model";
 import * as playerRepository from "../repositories/players-repository";
 import * as httpResponse from "../utils/http-helper";
 
@@ -27,5 +28,19 @@ export const getPlayerByIdService = async (id: number) => {
         response =httpResponse.noContent();
     }
 
+    return response;
+};
+
+export const createPlayerService = async (player:playerModel) => {
+    let response = null;
+
+    // verifica se está vazio
+    if (Object.keys(player).length !== 0){
+        await playerRepository.insertPlayer(player);
+
+        response = httpResponse.created();
+    }else{
+        response = httpResponse.badRequest();
+    }
     return response;
 };
