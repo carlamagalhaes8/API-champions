@@ -44,3 +44,7 @@ export const createPlayerService = async (player:playerModel) => {
     }
     return response;
 };
+
+export const deletePlayerService = async (id: number) => {
+    let response = null;
+}
