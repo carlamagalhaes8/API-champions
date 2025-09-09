@@ -1,4 +1,5 @@
 import { playerModel } from "../models/player-model";
+import { statisticsModel } from "../models/statististics-model";
 import * as playerRepository from "../repositories/players-repository";
 import * as httpResponse from "../utils/http-helper";
 
@@ -52,3 +53,7 @@ export const deletePlayerService = async (id: number) => {
     response = httpResponse.ok({message: "deleted"});
     return response;
 }
+
+export const updatePlayerService = async(id: number, statistics: statisticsModel) => {
+
+};
