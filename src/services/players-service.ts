@@ -1,7 +1,9 @@
+import * as playerRepository from "../repositories/players-repository";
 import { noContent, ok } from "../utils/http-helper";
 
 export const getPlayerService = async () => {
-    const data =  {player:"Cristiano"};
+
+    const data =  await playerRepository.findAllPlayers();
     let response = null;
 
     if(data){
