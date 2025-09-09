@@ -39,21 +39,32 @@ export const createPlayerService = async (player:playerModel) => {
     if (Object.keys(player).length !== 0){
         await playerRepository.insertPlayer(player);
 
-        response = httpResponse.created();
+        response = await httpResponse.created();
     }else{
-        response = httpResponse.badRequest();
+        response = await httpResponse.badRequest();
     }
     return response;
 };
-
+ 
 export const deletePlayerService = async (id: number) => {
     let response = null;
     await playerRepository.deleteOnePlayer(id);
 
-    response = httpResponse.ok({message: "deleted"});
+
+
+    response = await httpResponse.ok({message: "deleted"});
     return response;
 }
 
 export const updatePlayerService = async(id: number, statistics: statisticsModel) => {
+    const data = await playerRepository.findAndModifyPlayer(id, statistics);
+    let response = null;
 
+    if(Object.keys(data).length === 0){
+        response = await httpResponse.badRequest();
+    } else {
+        response = await httpResponse.ok(data);
+    };
+
+    return response;
 };
