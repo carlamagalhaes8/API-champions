@@ -96,3 +96,11 @@ export const findPlayerById = async (
 export const insertPlayer = async (player: playerModel) => {
   database.push(player);
 };
+
+export const deleteOnePlayer = async(id:number) => {
+  const index = database.findIndex((p) => p.id);
+
+  if(index !== -1){
+    database.splice(index, 1);
+  }
+}
