@@ -48,13 +48,16 @@ export const createPlayerService = async (player:playerModel) => {
  
 export const deletePlayerService = async (id: number) => {
     let response = null;
-    await playerRepository.deleteOnePlayer(id);
+    const isDeleted = await playerRepository.deleteOnePlayer(id);
 
+    if(isDeleted){
+        response = await httpResponse.ok({message: "deleted"});
+    } else {
+        response = await httpResponse.badRequest();
+    };
 
-
-    response = await httpResponse.ok({message: "deleted"});
     return response;
-}
+};
 
 export const updatePlayerService = async(id: number, statistics: statisticsModel) => {
     const data = await playerRepository.findAndModifyPlayer(id, statistics);
